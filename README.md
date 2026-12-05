@@ -1,72 +1,79 @@
-# ВсеБланки
+# DocCatalog
 
-Каталог шаблонов документов РФ: Go (Gin + Ent + Postgres) + React (Vite).
+Шаблон каталога документов: **Go (Gin + Ent + Postgres)** + **React (Vite)**.
 
-## Секреты
+Бренд, домен и секреты задаются через env — в репозитории нет боевых паролей, загруженных файлов и дампов БД.
 
-Реальные пароли и ключи **не хранятся в репозитории**.
+## Скриншоты
 
-1. Скопируйте примеры окружения:
-   ```bash
-   cp .env.example .env
-   cp frontend/.env.example frontend/.env
-   ```
-2. Заполните `.env` (БД, `JWT_SECRET`, origins, домен).
-3. Для production-фронта: `cp frontend/.env.example frontend/.env.production` и при необходимости поправьте `VITE_API_ADDRESS`.
+| Главная | Страница документа |
+|:-------:|:------------------:|
+| ![Главная](artifacts/screenshots/01-home.png) | ![Документ](artifacts/screenshots/02-document.png) |
 
-Создание хеша пароля админа (пароль только в ENV/аргументе, не в коде):
+| Вход в админку | Админ-панель |
+|:--------------:|:------------:|
+| ![Auth](artifacts/screenshots/03-admin-auth.png) | ![Admin](artifacts/screenshots/04-admin-panel.png) |
+
+Файлы: `artifacts/screenshots/*.png` (исходники макетов — `artifacts/screenshots/mocks/`).
+
+---
+
+## Артефакты
+
+| Путь | Назначение |
+|------|------------|
+| `artifacts/screenshots/` | UI-скрины для README |
+| `artifacts/nginx.conf.example` | Nginx (SPA + proxy `/api`) |
+| `artifacts/doccatalog-api.service.example` | systemd unit |
+| `artifacts/docker-compose.example.yml` | Postgres для разработки |
+| `artifacts/build-release.sh` | Сборка `artifacts/dist/` |
+| `.env.example` / `frontend/.env.example` | Env без секретов |
+| `backend/migrations/` | SQL-миграции схемы |
 
 ```bash
-cd backend
-ADMIN_PASSWORD='ваш-пароль' go run ./cmd/api/hash
-# SQL: UPDATE admins SET password = '<хеш>' WHERE login = '...';
+chmod +x artifacts/build-release.sh
+./artifacts/build-release.sh
+# → artifacts/dist/backend/app
+# → artifacts/dist/frontend/
 ```
 
-## Локальный запуск
+---
 
-### Postgres
+## Быстрый старт
 
 ```bash
-pg_dump -h localhost -U docs -d docs -F c -f backups/docs.dump   # свой backup, папка backups в .gitignore
+cp .env.example .env
+cp frontend/.env.example frontend/.env
+# DATABASE_URL, JWT_SECRET
+
+cp artifacts/docker-compose.example.yml docker-compose.yml
+docker compose up -d
 psql "$DATABASE_URL" -f backend/migrations/001_production_safe.sql
+
+cd backend && go run ./cmd/api
+cd frontend && npm install && npm run dev   # http://localhost:5174
+# админка: /admin/auth
 ```
-
-Скопируйте файлы документов в `backend/uploads/` (каталог в git не коммитится) или загрузите через админку.
-
-### Backend
 
 ```bash
 cd backend
-# .env в корне репозитория или в backend/ подхватится автоматически
-go run ./cmd/api
+ADMIN_PASSWORD='your-password' go run ./cmd/api/hash
 ```
 
-### Frontend
+Документы — в `backend/uploads/` или через админку (в git не попадают).
 
-```bash
-cd frontend
-cp .env.example .env   # VITE_API_ADDRESS=/api при vite proxy
-npm install
-npm run dev            # http://localhost:5174
-```
-
-Админка: `/admin/auth`.
+---
 
 ## Production
 
-- `APP_ENV=production`, сильный `JWT_SECRET`, HTTPS
-- Reverse-proxy: `/` → static `dist`, `/api`, `/sitemap.xml`, `/robots.txt` → backend
-- Backup БД + `backend/uploads`
-- `PUBLIC_BASE_URL` = канонический HTTPS-домен
-- `VITE_YANDEX_METRIKA_ID` — только при необходимости, через env при сборке
+1. `./artifacts/build-release.sh`
+2. Backend → `/opt/doccatalog/` (+ `.env`, `uploads/`)
+3. Frontend → `/var/www/doccatalog/html/`
+4. systemd + nginx из `artifacts/`
+5. HTTPS; `APP_ENV=production`, `PUBLIC_BASE_URL=https://example.com`
 
-## Тесты и сборка
+---
 
-```bash
-cd backend && go test ./...
-cd frontend && npm run build
-```
+## Не коммитить
 
-## Что не коммитить
-
-См. корневой `.gitignore`: `.env*`, бинарники, `uploads/**`, dumps, `node_modules`, `dist`.
+`.env*`, `backend/uploads/**`, `*.dump`, `backups/`, `artifacts/dist/`, `node_modules/`, `dist/` — см. `.gitignore`.

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
+import { DEFAULT_TITLE } from "./brand.ts";
 
-export const DEFAULT_TITLE = "ВсеБланки — Скачать ДКП авто, договоры, заявления и акты";
+export { DEFAULT_TITLE };
 
 const setMeta = (name: string, content: string | null) => {
     let el = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
@@ -13,10 +14,7 @@ const setMeta = (name: string, content: string | null) => {
     el.content = content;
 };
 
-/**
- * Простое обновление title / meta description без сторонних библиотек.
- * При размонтировании возвращает прежние значения.
- */
+/** Простое обновление title / meta description без сторонних библиотек. */
 export const usePageMeta = (title?: string | null, description?: string | null) => {
     useEffect(() => {
         if (!title && !description) return;

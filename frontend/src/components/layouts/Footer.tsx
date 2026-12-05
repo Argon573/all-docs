@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink } from 'react-router-dom';
 import getCategories from "../../api/getCategories.ts";
 import type { Category } from "../../api/types.ts";
+import { SITE_NAME, SITE_TAGLINE } from "../../brand.ts";
 
 const Footer = () => {
     const [categories, setCategories] = useState<Category[]>([]);
@@ -26,10 +27,10 @@ const Footer = () => {
                     <div className="space-y-4">
                         <div className="flex items-center gap-2 text-white font-bold text-xl">
                             <span className="text-2xl">📄</span>
-                            <span>Все<span className="text-blue-500">Бланки</span></span>
+                            <span>{SITE_NAME}</span>
                         </div>
                         <p className="text-xs leading-relaxed text-slate-400">
-                            База бланков, договоров и образцов документов РФ. Скачивайте готовые файлы в форматах DOCX и PDF.
+                            {SITE_TAGLINE}. Скачивайте готовые файлы в форматах DOCX и PDF.
                         </p>
                     </div>
 
@@ -75,7 +76,7 @@ const Footer = () => {
                 </div>
 
                 <div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-                    <p>© {new Date().getFullYear()} ВсеБланки. Все права защищены.</p>
+                    <p>© {new Date().getFullYear()} {SITE_NAME}. Все права защищены.</p>
                     <p className="text-center sm:text-right">
                         Политика конфиденциальности и пользовательское соглашение — скоро.
                     </p>

@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import logout from "../../api/logout.ts";
+import { SITE_NAME } from "../../brand.ts";
 import DashboardStats from "./MainComponents/DashboardStats.tsx"
 import DocumentsTable from "./MainComponents/DocumentsTable.tsx"
 import ActionButtons from "./MainComponents/ActionButtons.tsx";
@@ -38,7 +39,7 @@ const AdminMain = () => {
                         </NavLink>
                         <div className="flex items-center gap-2">
                             <NavLink to={"/"} className="font-bold text-xl text-slate-800 tracking-tight">
-                                ВсеБланки
+                                {SITE_NAME}
                             </NavLink>
                             <span className="bg-blue-100 text-blue-700 text-[11px] font-semibold px-2 py-0.5 rounded-md border border-blue-200">
                                 admin

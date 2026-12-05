@@ -6,6 +6,7 @@ import { IoArrowBack } from "react-icons/io5";
 import getCategoryFromTag from "../api/getCategoryFromTag.ts";
 import type { Category, DocumentPublic } from "../api/types.ts";
 import { usePageMeta } from "../seo.ts";
+import { SITE_NAME } from "../brand.ts";
 
 const DocumentsCatalog = () => {
     const { tag } = useParams<{ tag: string }>();
@@ -42,7 +43,7 @@ const DocumentsCatalog = () => {
     }, [tag]);
 
     usePageMeta(
-        category ? `${category.category} — скачать бланки | ВсеБланки` : null,
+        category ? `${category.category} — скачать бланки | ${SITE_NAME}` : null,
         category?.description || null,
     );
 

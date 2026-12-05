@@ -3,22 +3,22 @@ package search
 import "testing"
 
 func TestNormalize(t *testing.T) {
-	got := Normalize("  ДКП   авто—продажа  ")
-	want := "дкп авто-продажа"
+	got := Normalize("  Договор   аренды—жилья  ")
+	want := "договор аренды-жилья"
 	if got != want {
 		t.Fatalf("Normalize = %q, want %q", got, want)
 	}
 }
 
 func TestScoreExactTitle(t *testing.T) {
-	sc, ok := Score("ДКП", "ДКП", nil)
+	sc, ok := Score("договор", "договор", nil)
 	if !ok || sc != 0 {
 		t.Fatalf("exact title score=%d ok=%v", sc, ok)
 	}
 }
 
 func TestScoreExactAlias(t *testing.T) {
-	sc, ok := Score("доверенность на авто", "Бланк доверенности", []string{"доверенность на авто"})
+	sc, ok := Score("аренда жилья", "Договор найма", []string{"аренда жилья"})
 	if !ok || sc != 1 {
 		t.Fatalf("exact alias score=%d ok=%v", sc, ok)
 	}

@@ -43,7 +43,7 @@ func Normalize(s string) string {
 	return strings.TrimSpace(b.String())
 }
 
-// SignificantWords — слова длиннее 1 символа (короткие аббревиатуры вроде «ДКП» сохраняются).
+// SignificantWords возвращает значимые слова запроса.
 func SignificantWords(normalized string) []string {
 	parts := strings.Fields(normalized)
 	out := make([]string, 0, len(parts))

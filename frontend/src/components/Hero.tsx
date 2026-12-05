@@ -72,10 +72,10 @@ const Hero = () => {
     return (
         <section id="hero" className="pt-12 pb-8 px-4 max-w-7xl mx-auto text-center">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight max-w-3xl mx-auto">
-                Все шаблоны документов РФ <span className="text-blue-600">в одном месте</span>
+                Каталог шаблонов документов <span className="text-blue-600">в одном месте</span>
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-500 max-w-xl mx-auto">
-                Скачивайте готовые бланки за 2 минуты
+                Поиск по названию и алиасам, категории, скачивание DOCX и PDF
             </p>
 
             <form
@@ -90,7 +90,7 @@ const Hero = () => {
                     ref={inputRef}
                     type="search"
                     aria-label="Поиск документов"
-                    placeholder="Например: ДКП авто, Исковое заявление..."
+                    placeholder="Например: договор аренды, заявление..."
                     className="w-full pl-5 pr-36 py-4 text-sm sm:text-base bg-white/90 backdrop-blur-md rounded-2xl border border-white/80 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-slate-800 placeholder-slate-400 [&::-webkit-search-cancel-button]:hidden"
                     value={value}
                     onChange={(e) => {

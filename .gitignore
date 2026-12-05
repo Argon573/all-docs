@@ -7,6 +7,8 @@
 .env.bak
 *.pem
 *.key
+credentials*
+*secret*
 
 # Backend binaries & debug
 backend/app
@@ -14,16 +16,18 @@ backend/api
 backend/__debug_bin*
 *.exe
 
-# Uploads (реальные документы — не в git)
+# Uploaded documents (контент пользователя — не в git)
 backend/uploads/**
 !backend/uploads/.gitkeep
-!backend/uploads/**/.gitkeep
 
 # DB dumps & backups
 backups/
 *.dump
 *.sql.gz
 frontend/docs.dump
+
+# Built release output (пересобирается скриптом)
+artifacts/dist/
 
 # Frontend
 frontend/node_modules/

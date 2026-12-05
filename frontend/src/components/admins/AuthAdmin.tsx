@@ -4,6 +4,7 @@ import type { AuthPayload } from "../../api/auth.ts";
 import CheckToken from "../../api/CheckToken.ts";
 import Cookies from "js-cookie";
 import { NavLink, useNavigate } from "react-router-dom";
+import { SITE_NAME } from "../../brand.ts";
 
 const AuthAdmin = () => {
     const [login, setLogin] = useState("");
@@ -89,7 +90,7 @@ const AuthAdmin = () => {
                     D
                 </NavLink>
                 <NavLink to={"/"} className="font-bold text-xl text-slate-800 tracking-tight">
-                    ВсеБланки
+                    {SITE_NAME}
                 </NavLink>
             </div>
 

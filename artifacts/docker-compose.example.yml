@@ -1,0 +1,18 @@
+# Пример Postgres для локальной разработки / staging.
+# cp artifacts/docker-compose.example.yml docker-compose.yml
+# docker compose up -d
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: docs
+      POSTGRES_PASSWORD: CHANGE_ME
+      POSTGRES_DB: docs
+    ports:
+      - "5432:5432"
+    volumes:
+      - doccatalog_pg:/var/lib/postgresql/data
+
+volumes:
+  doccatalog_pg:

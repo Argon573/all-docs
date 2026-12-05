@@ -158,7 +158,7 @@ func (h *CatalogController) GetDocByRoute(c *gin.Context) {
 func (h *CatalogController) Sitemap(c *gin.Context) {
 	base := os.Getenv("PUBLIC_BASE_URL")
 	if base == "" {
-		base = "https://all-documents.ru"
+		base = "http://localhost:5174"
 	}
 	base = strings.TrimRight(base, "/")
 
@@ -189,7 +189,7 @@ func (h *CatalogController) Sitemap(c *gin.Context) {
 func (h *CatalogController) Robots(c *gin.Context) {
 	base := os.Getenv("PUBLIC_BASE_URL")
 	if base == "" {
-		base = "https://all-documents.ru"
+		base = "http://localhost:5174"
 	}
 	base = strings.TrimRight(base, "/")
 	body := fmt.Sprintf("User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/admin\nSitemap: %s/sitemap.xml\n", base)

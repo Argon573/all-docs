@@ -1,4 +1,4 @@
--- Безопасная миграция к production-схеме ВсеБланки.
+-- Безопасная миграция к production-схеме каталога документов.
 -- Сохраняет documents / categories / alias / admins.
 -- Применение:
 --   PGPASSWORD=... psql -h HOST -p PORT -U USER -d DB -f migrations/001_production_safe.sql

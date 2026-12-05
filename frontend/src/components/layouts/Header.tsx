@@ -1,4 +1,5 @@
 import { NavLink, useNavigate } from "react-router-dom";
+import { SITE_NAME } from "../../brand.ts";
 
 const Header = () => {
     const navigate = useNavigate();
@@ -18,10 +19,10 @@ const Header = () => {
             <div className="max-w-7xl w-full mx-auto px-4 h-16 flex items-center justify-between gap-10">
                 <div className="flex items-center gap-3">
                     <NavLink to={"/"}
-                        aria-label="ВсеБланки — на главную"
-                        className="w-10 h-10 bg-blue-600 rounded-xl shadow-md shadow-blue-500/30 flex items-center justify-center text-white font-bold text-xl">D
+                        aria-label={`${SITE_NAME} — на главную`}
+                        className="w-10 h-10 bg-blue-600 rounded-xl shadow-md shadow-blue-500/30 flex items-center justify-center text-white font-bold text-xl">{SITE_NAME.charAt(0)}
                     </NavLink>
-                    <NavLink to={"/"} className="font-bold text-xl text-slate-800 tracking-tight">ВсеБланки</NavLink>
+                    <NavLink to={"/"} className="font-bold text-xl text-slate-800 tracking-tight">{SITE_NAME}</NavLink>
                 </div>
 
                 <div className="flex items-center gap-3">

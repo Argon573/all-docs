@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { formatDate, getAvailableFormats, type DocumentPublic } from "../../api/types.ts";
 import DownloadButtons from "../DownloadButtons.tsx";
 import { usePageMeta } from "../../seo.ts";
+import { SITE_NAME } from "../../brand.ts";
 
 const clean = (value?: string | null): string => (value ?? "").trim();
 
@@ -35,7 +36,7 @@ const DocumentPage = () => {
 
     const heading = clean(doc?.h1) || doc?.document || "";
     usePageMeta(
-        doc ? (clean(doc.seoTitle) || heading) + (clean(doc.seoTitle) ? "" : " — скачать бланк | ВсеБланки") : null,
+        doc ? (clean(doc.seoTitle) || heading) + (clean(doc.seoTitle) ? "" : ` — скачать бланк | ${SITE_NAME}`) : null,
         doc ? clean(doc.metaDescription) || clean(doc.shortDescription) || null : null,
     );
 
